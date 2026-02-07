@@ -72,5 +72,7 @@ class SandwichMachine:
     def make_sandwich(self, sandwich_size, order_ingredients):
         """Deduct the required ingredients from the resources.
            Hint: no output"""
+        for ingredients, amount in resources:
+            amount -= order_ingredients[ingredients]
 
 ### Make an instance of SandwichMachine class and write the rest of the codes ###
