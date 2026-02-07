@@ -45,6 +45,12 @@ class SandwichMachine:
 
     def check_resources(self, ingredients):
         """Returns True when order can be made, False if ingredients are insufficient."""
+        for ingredients, amount in ingredients.items():
+            if self.machine_resources[ingredients] >= amount:
+                continue
+            else:
+                return False
+        return True
 
     def process_coins(self):
         """Returns the total calculated from coins inserted.
